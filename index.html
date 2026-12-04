@@ -3,27 +3,287 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>轮胎管理台账 · 底盘通识第 6 题</title>
+<title>吉速 · 轮胎管理台账</title>
 <style>
 :root{--ink:#152d3e;--muted:#627381;--bg:#f3f5f4;--line:#dce4e3;--green:#136457;--soft:#e4f1eb;--amber:#9a5b0a;--red:#a33838;--white:#fff;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 15px;background:white;color:var(--ink);font-size:14px}button:hover{border-color:var(--green);background:#f0f7f3}button:disabled{opacity:.5;cursor:wait}button.primary{background:var(--green);border-color:var(--green);color:white}button.danger{color:var(--red)}button.small{padding:6px 10px;font-size:12px}button:focus-visible,a:focus-visible{outline:3px solid #51aa9a;outline-offset:3px}input,select,textarea{border:1px solid #cbd7d5;background:#fff;border-radius:8px;padding:10px;width:100%;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid #91beb1;outline-offset:1px}textarea{resize:vertical;min-height:80px}input[type=file]{font-size:13px}header{background:#102e32;color:white;padding:26px max(24px,calc((100vw - 1240px)/2));display:flex;gap:24px;justify-content:space-between;align-items:center}.eyebrow{letter-spacing:3px;font-size:11px;font-weight:600;color:#b0d9c8;margin-bottom:9px}h1{font-size:27px;margin:0 0 8px;letter-spacing:1px}header p{color:#bfd1ce;font-size:13px;margin:0}header .actions{justify-content:flex-end;max-width:510px}header button{background:transparent;color:white;border-color:#567271}header button:hover{background:#24474a}header .primary{background:#c8ead3;color:#123f32;border-color:#c8ead3}main{max-width:1288px;margin:auto;padding:26px 24px 48px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.notice{font-size:13px;line-height:1.7;color:var(--muted);padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fbfcfb;display:flex;gap:15px;align-items:center;justify-content:space-between;margin-bottom:22px}.notice.bad{color:var(--red);border-color:#eccaca;background:#fff3f2}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:18px 20px;position:relative}.metric:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;background:var(--green)}.metric b{font-size:30px;display:block;font-variant-numeric:tabular-nums;margin:6px 0}.metric span{font-size:13px;color:var(--muted)}.metric.warn:before{background:#cf913e}.metric.end:before{background:#a3afb3}.section-title{display:flex;gap:14px;justify-content:space-between;align-items:end;margin-bottom:16px}h2{font-size:21px;margin:0}h3{font-size:16px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);line-height:1.7}p.hint{margin:6px 0 0}.tools{display:grid;grid-template-columns:minmax(200px,1fr) 170px 120px;gap:10px;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border-radius:12px;border:1px solid var(--line);overflow:hidden;transition:box-shadow .2s}.card:hover{box-shadow:0 8px 24px #173c3610}.card-body{padding:18px}.card-head{display:flex;gap:12px;align-items:center;justify-content:space-between}.tire-id{font-weight:700;font-size:19px;overflow-wrap:anywhere}.badge{display:inline-flex;padding:4px 9px;border-radius:6px;background:var(--soft);color:var(--green);font-size:12px;white-space:nowrap}.badge.check{background:#fff1d8;color:var(--amber)}.badge.retired{background:#edf0f1;color:#68777c}.model{font-size:13px;color:var(--muted);margin:10px 0 14px;min-height:21px;overflow-wrap:anywhere}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #edf1f0;padding-top:13px}.facts span{font-size:11px;color:var(--muted);display:block}.facts strong{font-size:13px;font-weight:500;display:block;margin-top:3px;overflow-wrap:anywhere}.card-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fafcfb;border-top:1px solid #edf1f0;padding:12px 17px}.card-foot .hint{font-size:11px}.empty{background:white;border:1px dashed #b4c9c2;border-radius:12px;text-align:center;padding:55px 20px;grid-column:1/-1}.empty h3{font-size:19px}.empty p{font-size:13px;color:var(--muted);line-height:1.9}.status-info{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.8}footer{margin-top:30px;color:#83918e;font-size:11px;display:flex;justify-content:space-between;gap:15px}.hidden{display:none!important}dialog{border:1px solid var(--line);border-radius:15px;width:min(840px,calc(100% - 28px));max-height:90vh;padding:0;color:var(--ink);box-shadow:0 24px 80px #0c272544}dialog::backdrop{background:#0d252666;backdrop-filter:blur(2px)}.dialog-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:white;z-index:2}.dialog-head h2{font-size:19px}.dialog-body{padding:22px 24px}.dialog-foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:#fafcfa;position:sticky;bottom:0;z-index:2}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}.fields .full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:500}label>input,label>textarea,label>select{margin-top:7px}label .hint{font-weight:400;display:block}.error{background:#fff0ef;color:var(--red);padding:12px 14px;font-size:13px;border-radius:8px;margin-bottom:15px}.detail-summary{background:#f4f8f5;border-radius:10px;padding:17px;margin-bottom:22px}.detail-summary .facts{grid-template-columns:repeat(3,1fr);border:none}.detail-note{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;margin:12px 0}.timeline{display:flex;flex-direction:column;gap:14px}.record{border:1px solid var(--line);border-radius:10px;padding:17px}.record-title{display:flex;gap:10px;justify-content:space-between;align-items:center}.record-title b{font-size:14px}.record-meta{font-size:12px;color:var(--muted);line-height:1.9;margin-top:9px;overflow-wrap:anywhere}.record .facts{margin-top:9px;grid-template-columns:repeat(4,1fr)}.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.photo-item{border:1px solid var(--line);padding:5px;border-radius:8px;background:white}.photo-item img{width:100%;height:105px;object-fit:cover;border-radius:5px;cursor:zoom-in}.photo-item .hint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.photo-preview{margin-top:10px}.photo-item button{margin-top:5px;width:100%}.detail-actions{margin-bottom:19px;display:flex;gap:8px;flex-wrap:wrap}.retired-alert{padding:11px 14px;background:#fff1d8;border-radius:8px;color:#875310;font-size:13px;margin-bottom:14px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#173e37;color:white;border-radius:10px;padding:12px 20px;box-shadow:0 5px 22px #0c272533;font-size:13px;z-index:20;max-width:90vw;line-height:1.6}#photo-dialog{width:min(1000px,96vw)}#photo-dialog img{display:block;max-width:100%;max-height:72vh;margin:auto;object-fit:contain}.help p,.help li{font-size:13px;line-height:1.9}.help ol{padding-left:22px}.help h3{margin-top:22px}.checkrow{display:flex;gap:10px;align-items:center;font-size:13px}.checkrow input{width:auto;margin:0}.pill{font-size:11px;padding:4px 8px;color:#7a4c08;background:#fff0d3;border-radius:5px}.busy{opacity:.65;pointer-events:none}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}header .actions{justify-content:flex-start;max-width:none}.metrics{gap:10px}.metric{padding:14px}}@media(max-width:620px){main{padding:20px 14px}header{padding:23px 18px}h1{font-size:24px}.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.fields{grid-template-columns:1fr}.fields .full{grid-column:auto}.dialog-body,.dialog-head,.dialog-foot{padding:17px}.detail-summary .facts{grid-template-columns:1fr 1fr}.photos{grid-template-columns:1fr 1fr}.record .facts{grid-template-columns:1fr 1fr}.notice{align-items:flex-start}.record-title{align-items:flex-start}.section-title{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root {
+  color-scheme: dark;
+  --bg: #101211;
+  --panel: #181b19;
+  --surface: #1e221f;
+  --subtle: #242924;
+  --line: #363e36;
+  --ink: #f3f5ef;
+  --muted: #acb7ab;
+  --accent: #dcf552;
+  --accent-ink: #191e0d;
+  --green: #c8ed91;
+  --soft: #263520;
+  --amber: #ffd38b;
+  --warn-soft: #41331d;
+  --red: #ffad9f;
+  --red-soft: #432d2a;
+  --neutral-soft: #303630;
+  --white: var(--panel);
+  --mono: "IBM Plex Mono", "Consolas", monospace;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5ee;
+  --panel: #ffffff;
+  --surface: #f5f7f1;
+  --subtle: #e9eee1;
+  --line: #d2d9c9;
+  --ink: #1b2318;
+  --muted: #536050;
+  --accent: #4f6811;
+  --accent-ink: #fff;
+  --green: #3d641e;
+  --soft: #e9f3d9;
+  --amber: #7c4b0b;
+  --warn-soft: #f8ebd3;
+  --red: #9c3527;
+  --red-soft: #fae8e3;
+  --neutral-soft: #e9ece5;
+}
+html { scroll-behavior: smooth; }
+body { line-height: 1.5; }
+button { color: var(--ink); background: var(--surface); border-color: var(--line); border-radius: 8px; }
+button:not(:disabled):hover { color: var(--ink); background: var(--subtle); border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+button.primary:not(:disabled):hover { background: var(--accent); color: var(--accent-ink); filter: brightness(1.09); }
+button:disabled { cursor: default; }
+button:focus-visible, a:focus-visible, input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
+input, select, textarea { background: var(--surface); border-color: var(--line); }
+a { color: inherit; }
+.topbar {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 72px;
+  padding: 0 max(24px, calc((100vw - 1184px) / 2));
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 36px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; flex: 0 0 auto; }
+.brand strong { font-size: 19px; font-weight: 800; letter-spacing: .05em; display: block; line-height: 1.15; }
+.brand small { color: var(--muted); display: block; font-size: 10px; margin-top: 4px; white-space: nowrap; }
+.brand-mark { display: flex; align-items: center; justify-content: center; width: 40px; height: 36px; gap: 3px; background: var(--accent); border-radius: 6px; }
+.brand-mark i { height: 17px; width: 4px; background: var(--accent-ink); transform: skewX(-21deg); }
+.brand-mark i:last-child { height: 9px; align-self: start; margin-top: 10px; }
+.top-nav { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+.top-nav a { font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.top-nav a:hover { color: var(--accent); }
+.topbar #theme-btn { border-color: var(--line); color: var(--ink); font-size: 12px; white-space: nowrap; padding: 7px 10px; }
+main { max-width: 1232px; padding: 29px 24px 38px; }
+.page-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 25px; }
+.eyebrow { margin-bottom: 5px; letter-spacing: .1em; color: var(--muted); font-size: 12px; }
+.eyebrow span { color: var(--accent); margin: 0 .35em; }
+h1 { margin: 0; letter-spacing: -.025em; line-height: 1.18; font-size: clamp(32px, 4vw, 50px); font-weight: 800; }
+h2 { font-size: 20px; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.intro-actions button { min-height: 41px; }
+.demo-indicator { border-left: 3px solid var(--accent); padding: 1px 0 1px 9px; margin: -9px 0 15px; font-size: 12px; color: var(--muted); }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(275px, 1fr); gap: 16px; margin-bottom: 28px; }
+.panel { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 18px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.panel-heading p { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+.board-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+#test-day, #archive { scroll-margin-top: 16px; }
+.wheel-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, .62fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr; gap: 8px 13px;
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+  background-color: var(--bg);
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--line) 44%, transparent) 1px, transparent 1px),
+                    linear-gradient(color-mix(in srgb, var(--line) 44%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px; background-position: center center;
+}
+#slot-0 { grid-area: 1 / 1; }
+#slot-1 { grid-area: 1 / 3; }
+#slot-2 { grid-area: 2 / 1; }
+#slot-3 { grid-area: 2 / 3; }
+.wheel-slot {
+  min-width: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); display: flex; flex-direction: column; gap: 4px; justify-content: space-between;
+}
+.wheel-slot.alert { border-color: color-mix(in srgb, var(--amber) 63%, var(--panel)); }
+.slot-heading, .slot-actions { display: flex; justify-content: space-between; gap: 5px; align-items: center; flex-wrap: wrap; }
+.slot-heading h3 { font-size: 12px; color: var(--muted); margin: 0; }
+.slot-heading h3 span { margin-right: 6px; font-family: var(--mono); color: var(--accent); letter-spacing: .03em; }
+.slot-tire { overflow-wrap: anywhere; font-size: 15px; font-family: var(--mono); font-weight: 700; line-height: 1.2; }
+.slot-empty, .slot-warning { font-size: 13px; color: var(--muted); }
+.slot-warning { color: var(--amber); font-weight: 600; }
+.slot-actions { justify-content: flex-start; gap: 6px; }
+.slot-actions button { padding: 3px 8px; font-size: 12px; min-height: 32px; }
+.slot-actions .quick { color: var(--accent); }
+.slot-conflict summary { cursor: pointer; }
+.slot-conflict-list { display: grid; gap: 4px; padding: 5px 0; max-height: 104px; overflow: auto; }
+.slot-conflict-list button { text-align: left; overflow-wrap: anywhere; padding: 4px 6px; font: 11px var(--mono); }
+.badge { padding: 2px 6px; border-radius: 4px; font-size: 11px; background: var(--soft); color: var(--green); }
+.badge.check, .pill { background: var(--warn-soft); color: var(--amber); }
+.badge.retired { background: var(--neutral-soft); color: var(--muted); }
+.car-diagram { grid-area: 1 / 2 / 3 / 3; width: min(100%, 144px); height: 184px; align-self: center; justify-self: center; padding: 12px 0 0; position: relative; }
+.car-front { color: var(--muted); font-size: 10px; text-align: center; position: absolute; top: -6px; width: 100%; white-space: nowrap; }
+.car-shape { width: 100%; height: 100%; position: relative; }
+.car-shape i { display: block; position: absolute; }
+.car-wheel { width: 16%; height: 23%; z-index: 2; border: 1px solid color-mix(in srgb, var(--ink) 46%, var(--line)); border-radius: 3px; background: repeating-linear-gradient(90deg, var(--subtle) 0 3px, var(--line) 3px 4px); }
+.wheel-fl, .wheel-rl { left: 6%; } .wheel-fr, .wheel-rr { right: 6%; }
+.wheel-fl, .wheel-fr { top: 14%; } .wheel-rl, .wheel-rr { top: 68%; }
+.car-axle { left: 17%; width: 66%; height: 4px; background: var(--muted); opacity: .8; }
+.axle-front { top: 26%; } .axle-rear { top: 78%; }
+.car-wing { left: 21%; width: 58%; height: 8px; background: var(--line); border: 1px solid var(--muted); }
+.wing-front { top: 10%; } .wing-rear { bottom: 6%; }
+.car-body { left: 25%; width: 50%; top: 9%; height: 83%; clip-path: polygon(44% 0,56% 0,70% 28%,94% 43%,100% 67%,78% 86%,76% 100%,24% 100%,22% 86%,0 67%,6% 43%,30% 28%); background: linear-gradient(90deg, var(--line), var(--muted) 49%, var(--line)); }
+.car-stripe { left: 47%; width: 6%; height: 77%; top: 11%; background: var(--accent); opacity: .86; }
+.car-seat { left: 39%; width: 22%; height: 32%; top: 43%; border-radius: 45% 45% 24% 24%; background: var(--bg); border: 1px solid var(--line); }
+.metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 13px; }
+.metric { display: flex; justify-content: space-between; align-items: center; padding: 8px 11px; gap: 6px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); text-align: left; }
+.metric:before { content: none; }
+.metric b { margin: 0; font-family: var(--mono); font-size: 24px; line-height: 1.15; }
+.metric span { font-size: 12px; }
+.metric.warn b { color: var(--amber); }
+.metric.end b { color: var(--muted); }
+.check-queue { border-top: 1px solid var(--line); padding-top: 10px; }
+.check-queue h3 { margin: 0 0 5px; font-size: 13px; }
+.check-queue ul { list-style: none; margin: 0; padding: 0; }
+.check-queue li { margin: 0 0 4px; color: var(--muted); font-size: 12px; }
+.check-queue li button { width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; padding: 5px 8px; }
+.check-queue strong { font: 700 12px var(--mono); overflow-wrap: anywhere; }
+.check-queue li span { font-size: 11px; color: var(--amber); }
+.queue-more { margin-top: 4px; font-size: 11px; min-height: 30px; padding: 4px 8px; }
+.section-title { margin-bottom: 12px; align-items: flex-end; }
+.tools { margin-bottom: 12px; }
+.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card, .empty { background: var(--panel); border-color: var(--line); }
+.card-body { padding: 14px; }
+.tire-id { font-family: var(--mono); color: var(--accent); }
+.model { margin: 5px 0 8px; }
+.facts { border-color: var(--line); padding-top: 8px; }
+.card-foot { background: var(--surface); border-color: var(--line); padding: 9px 14px; }
+.card-foot button { font-size: 12px; }
+.empty { padding: 28px 14px; }
+.app-footer { border-top: 1px solid var(--line); padding-top: 13px; align-items: center; color: var(--muted); }
+.app-footer .notice { display: block; margin: 0; border: 0; padding: 0; background: transparent; }
+.app-footer .notice.bad { color: var(--red); }
+.app-footer button, #csv-btn { font-size: 12px; }
+dialog, .dialog-head { background: var(--panel); }
+dialog::backdrop { background: #080b09a6; }
+.dialog-foot, .detail-summary, .photo-item { background: var(--surface); }
+.retired-alert, .error { color: var(--amber); background: var(--warn-soft); }
+.error { color: var(--red); background: var(--red-soft); }
+.toast { background: var(--accent); color: var(--accent-ink); }
+@media(max-width: 860px) {
+  .topbar { gap: 20px; }
+  .dashboard { grid-template-columns: minmax(0, 1fr); }
+  .overview .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width: 560px) {
+  .topbar { min-height: 61px; padding: 0 14px; gap: 10px; justify-content: space-between; }
+  .top-nav { display: none; }
+  main { padding: 19px 13px 28px; }
+  .page-intro { display: block; margin-bottom: 16px; }
+  .intro-actions { margin-top: 13px; }
+  .intro-actions button { min-height: 40px; padding: 8px 12px; }
+  .demo-indicator { margin-top: -3px; }
+  .dashboard { gap: 11px; margin-bottom: 21px; }
+  .panel { padding: 12px; }
+  .board-label { display: none; }
+  .wheel-layout { grid-template-columns: minmax(0, 1fr) 35px minmax(0, 1fr); padding: 7px; gap: 6px; }
+  .wheel-slot { padding: 6px; }
+  .slot-actions { gap: 4px; }
+  .slot-actions button { min-height: 40px; padding-inline: 6px; }
+  .slot-tire { font-size: 13px; }
+  .slot-heading h3 span { margin-right: 3px; }
+  .car-diagram { height: 145px; }
+  .car-wing { height: 4px; }
+  .car-axle { height: 2px; }
+  .overview .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-title { flex-direction: row; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .app-footer { align-items: flex-start; }
+}
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
 </style>
 </head>
 <body>
-<header>
- <div><div class="eyebrow">CHASSIS / TIRE LOGBOOK</div><h1>轮胎管理台账</h1><p>从第一圈到退役，让每条轮胎的使用情况有据可查。</p></div>
- <div class="actions"><button id="help-btn">使用说明</button><button id="export-btn">备份全部数据</button><button id="import-btn">恢复备份</button><button id="new-btn" class="primary">＋ 新建轮胎</button></div>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="吉速轮胎管理首页">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span><strong>吉速</strong><small>燃油方程式车队</small></span>
+  </a>
+  <nav class="top-nav" aria-label="页面导航">
+    <a href="#test-day">测试日看板</a>
+    <a href="#archive">轮胎档案</a>
+  </nav>
+  <button type="button" id="theme-btn" aria-pressed="false">切换浅色</button>
 </header>
-<main>
- <div id="storage-note" class="notice" role="status"><span id="storage-text">正在连接本地数据库…</span><button id="csv-btn" class="small">导出汇总 CSV</button></div>
- <section class="metrics" aria-label="轮胎统计"><div class="metric"><span>在册轮胎</span><b id="count-all">0</b><span>包含退役档案</span></div><div class="metric"><span>可用</span><b id="count-ready">0</b><span>由检查人员人工确认</span></div><div class="metric warn"><span>待检查</span><b id="count-check">0</b><span>检查后再安排使用</span></div><div class="metric end"><span>已退役</span><b id="count-retired">0</b><span>保留完整使用历史</span></div></section>
- <div class="section-title"><div><h2>轮胎档案</h2><p class="hint">编号不随装车位置改变；每次使用单独留一条记录。</p></div><button id="demo-btn" class="small">载入演示数据</button></div>
- <div class="tools"><input id="search" aria-label="搜索轮胎" placeholder="搜索编号、批次、型号或规格"><select id="filter" aria-label="筛选状态"><option value="">全部状态</option><option>待检查</option><option>可用</option><option>已退役</option></select><select id="sort" aria-label="排序"><option value="updated">最近更新</option><option value="code">编号排序</option><option value="endurance">耐久次数</option></select></div>
- <section id="tire-grid" class="grid" aria-label="轮胎列表"></section>
- <p class="status-info">照片、记录保存在当前浏览器的本地数据库。换浏览器、清理网站数据或迁移设备前，请先“备份全部数据”；备份包含照片。轮胎状态由检查人员判断，程序不自动作出安全结论。</p>
- <footer><span>底盘动力学组 · 通识第 6 题 / 可运行作品</span><span id="save-status">尚无保存记录</span></footer>
+<main id="top">
+  <div class="page-intro">
+    <div>
+      <div class="eyebrow">27 赛季 <span>/</span> 底盘动力学组</div>
+      <h1>轮胎管理台账</h1>
+    </div>
+    <div class="intro-actions">
+      <button id="demo-btn">载入演示数据</button>
+      <button id="new-btn" class="primary">＋ 新建轮胎</button>
+    </div>
+  </div>
+  <div id="demo-indicator" class="demo-indicator hidden" role="status">演示档案 · 胎号与记录为虚构示例</div>
+  <div class="dashboard">
+    <section class="board panel" id="test-day" aria-labelledby="board-title">
+      <div class="panel-heading">
+        <div><h2 id="board-title">测试日看板</h2><p>按档案的当前装车位置显示</p></div>
+        <span class="board-label">当前轮位</span>
+      </div>
+      <div class="wheel-layout">
+        <div id="slot-0" class="wheel-slot"></div>
+        <div id="slot-1" class="wheel-slot"></div>
+        <div id="slot-2" class="wheel-slot"></div>
+        <div id="slot-3" class="wheel-slot"></div>
+        <div class="car-diagram" aria-hidden="true">
+          <span class="car-front">↑ 车头</span>
+          <div class="car-shape">
+            <i class="car-wheel wheel-fl"></i><i class="car-wheel wheel-fr"></i>
+            <i class="car-wheel wheel-rl"></i><i class="car-wheel wheel-rr"></i>
+            <i class="car-axle axle-front"></i><i class="car-axle axle-rear"></i>
+            <i class="car-wing wing-front"></i><i class="car-wing wing-rear"></i>
+            <i class="car-body"></i><i class="car-stripe"></i><i class="car-seat"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="overview panel" aria-labelledby="overview-title">
+      <div class="panel-heading"><h2 id="overview-title">台账概况</h2></div>
+      <div class="metrics" aria-label="轮胎统计">
+        <button class="metric" data-action="status-filter" data-status=""><span>在册轮胎</span><b id="count-all">0</b></button>
+        <button class="metric" data-action="status-filter" data-status="可用"><span>可用</span><b id="count-ready">0</b></button>
+        <button class="metric warn" data-action="status-filter" data-status="待检查"><span>待检查</span><b id="count-check">0</b></button>
+        <button class="metric end" data-action="status-filter" data-status="已退役"><span>已退役</span><b id="count-retired">0</b></button>
+      </div>
+      <div class="check-queue">
+        <h3>待检查轮胎</h3>
+        <ul id="check-list"></ul>
+        <button id="all-checks" class="queue-more hidden" data-action="status-filter" data-status="待检查">查看全部待检查轮胎 →</button>
+      </div>
+    </section>
+  </div>
+  <section id="archive" aria-labelledby="archive-title">
+    <div class="section-title"><div><h2 id="archive-title" tabindex="-1">轮胎档案</h2><p class="hint">胎号随轮胎走，每次使用单独留档。</p></div><button id="csv-btn">导出汇总 CSV</button></div>
+    <div class="tools"><input id="search" aria-label="搜索轮胎" placeholder="搜索胎号、批次、型号或规格"><select id="filter" aria-label="筛选状态"><option value="">全部状态</option><option>待检查</option><option>可用</option><option>已退役</option></select><select id="sort" aria-label="排序"><option value="updated">最近更新</option><option value="code">编号排序</option><option value="endurance">耐久次数</option></select></div>
+    <div id="tire-grid" class="grid" aria-label="轮胎列表"></div>
+  </section>
+  <footer class="app-footer">
+    <div><div id="storage-note" class="notice" role="status"><span id="storage-text">正在连接本地数据库…</span></div><span id="save-status">尚无保存记录</span></div>
+    <div class="actions"><button id="help-btn">使用说明</button><button id="export-btn">备份全部数据</button><button id="import-btn">恢复备份</button></div>
+  </footer>
 </main>
 <input type="file" id="import-file" accept=".json,application/json" class="hidden">
 <dialog id="tire-dialog" aria-labelledby="tire-title"><form id="tire-form">
@@ -67,7 +327,7 @@
  <div class="dialog-foot"><button type="button" data-close="record-dialog">取消</button><button type="submit" class="primary">保存记录</button></div>
 </form></dialog>
 <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-head"><h2 id="help-title">如何使用这份台账</h2><button data-close="help-dialog" aria-label="关闭">✕</button></div><div class="dialog-body help">
-<h3>第一次使用</h3><ol><li>点击“新建轮胎”，填编号、批次、启用日期；编号是轮胎身份，不用“左前”代替。</li><li>从档案进入详情，点击“添加使用记录”，逐次记录耐久、训练、检查以及照片。</li><li>看本次损伤和使用历史，再由检查人员在“编辑档案”里确认可用、待检查或退役。</li><li>定期“备份全部数据”，保存下载的 JSON 文件。该文件包含全部档案、使用记录和照片。</li></ol>
+<h3>测试日看板</h3><p>四个轮位来自轮胎档案中的“当前装车位置”。点“记录”快速新增检查或使用记录，点“详情”查看耐久历史、磨损说明与照片。发现轮位冲突时，可展开后进入对应档案核对。更换轮胎时在相应档案中更新装车位置。</p><h3>第一次使用</h3><ol><li>点击“新建轮胎”，填编号、批次、启用日期；编号是轮胎身份，不用“左前”代替。</li><li>从档案进入详情，点击“添加使用记录”，逐次记录耐久、训练、检查以及照片。</li><li>看本次损伤和使用历史，再由检查人员在“编辑档案”里确认可用、待检查或退役。</li><li>定期“备份全部数据”，保存下载的 JSON 文件。该文件包含全部档案、使用记录和照片。</li></ol>
 <h3>本地保存与迁移</h3><p>本程序不上传数据。数据保存在当前浏览器、当前页面地址的 IndexedDB 中。同一浏览器按原路径再次打开可继续使用；换浏览器、换文件位置、浏览器清理数据或隐私模式结束，可能无法再访问原数据库。请先备份，再在新位置“恢复备份”。浏览器不支持保存时，页面会明确提示。</p>
 <p>恢复会完整替换当前台账，不会自动合并。恢复前先备份当前数据，确认文件内容后再操作。CSV 只适合查看统计，不含照片且不能用来恢复。</p>
 <h3>统计口径</h3><p>一条“耐久赛 / 耐久测试”记录计作 1 次耐久使用。编辑记录不会重复计次；删除记录会相应扣除。不区分是否完成全程，如中途退赛请在说明中标明。圈数、里程、分钟、热循环只累计已填写数值，空白代表未记录，累计项显示的是已记录合计。</p>
@@ -102,13 +362,15 @@ function statusBadge(s){return `<span class="badge ${s==='待检查'?'check':s==
 function totals(t){let records=t.records;return {endurance:records.filter(r=>r.type===TYPES[0]).length,laps:records.reduce((s,r)=>s+(r.laps??0),0),km:records.reduce((s,r)=>s+(r.km??0),0),minutes:records.reduce((s,r)=>s+(r.minutes??0),0),cycles:records.reduce((s,r)=>s+(r.cycles??0),0),photos:t.photos.length+records.reduce((s,r)=>s+r.photos.length,0)}}
 function fact(label,value){return `<div><span>${esc(label)}</span><strong>${value}</strong></div>`}
 function render(){
+ renderTrackside();
  $('#count-all').textContent=state.tires.length;
  for(const [sel,status]of [['ready','可用'],['check','待检查'],['retired','已退役']])$('#count-'+sel).textContent=state.tires.filter(t=>t.status===status).length;
  const q=$('#search').value.trim().toLowerCase(),f=$('#filter').value,sort=$('#sort').value;
  let ts=state.tires.filter(t=>(!f||t.status===f)&&[t.code,t.batch,t.model,t.spec].join(' ').toLowerCase().includes(q));
  ts.sort((a,b)=>sort==='code'?a.code.localeCompare(b.code,'zh-CN'):sort==='endurance'?totals(b).endurance-totals(a).endurance:b.updatedAt.localeCompare(a.updatedAt));
- $('#tire-grid').innerHTML=ts.length?ts.map(t=>{let n=totals(t);return `<article class="card"><div class="card-body"><div class="card-head"><div class="tire-id">${esc(t.code)}</div>${statusBadge(t.status)}</div><div class="model">${esc([t.model,t.spec].filter(Boolean).join(' · ')||'尚未填写型号与规格')}</div><div class="facts">${fact('批次',esc(t.batch))}${fact('启用日期',esc(t.startDate))}${fact('耐久使用',n.endurance+' 次')}${fact('已记录圈数',n.laps+' 圈')}${fact('当前装车位置',esc(t.position||'未安装 / 未记录'))}${fact('记录 / 照片',t.records.length+' 条 / '+n.photos+' 张')}</div></div><div class="card-foot"><span class="hint">存放：${esc(t.storage||'未记录')}</span><button data-action="detail" data-id="${t.id}">查看 / 记录 →</button></div></article>`}).join(''):`<div class="empty"><h3>${state.tires.length?'没有匹配的轮胎':'先登记第一条轮胎'}</h3><p>${state.tires.length?'换一个编号或状态试试。':'从轮胎编号开始，记录每次使用和检查。<br>也可以先载入两条演示档案，体验照片和使用历史。'}</p><button class="primary" data-action="new">＋ 新建轮胎</button></div>`;
- $('#demo-btn').disabled=!ready||state.tires.length>0;
+ $('#tire-grid').innerHTML=ts.length?ts.map(t=>{let n=totals(t);return `<article class="card"><div class="card-body"><div class="card-head"><div class="tire-id">${esc(t.code)}</div>${statusBadge(t.status)}</div><div class="model">${esc([t.model,t.spec].filter(Boolean).join(' · ')||'尚未填写型号与规格')}</div><div class="facts">${fact('批次',esc(t.batch))}${fact('启用日期',esc(t.startDate))}${fact('耐久使用',n.endurance+' 次')}${fact('已记录圈数',n.laps+' 圈')}${fact('当前装车位置',esc(t.position||'未安装 / 未记录'))}${fact('记录 / 照片',t.records.length+' 条 / '+n.photos+' 张')}</div></div><div class="card-foot"><span class="hint">存放：${esc(t.storage||'未记录')}</span><button data-action="detail" data-id="${t.id}">查看 / 记录 →</button></div></article>`}).join(''):`<div class="empty"><h3>${state.tires.length?'没有匹配的轮胎':'先登记第一条轮胎'}</h3><p>${state.tires.length?'换一个编号或状态试试。':'登记胎号和批次后，即可记录装车与检查。'}</p><button class="primary" data-action="new">＋ 新建轮胎</button></div>`;
+ $('#demo-btn').disabled=!ready;
+ $('#demo-btn').hidden=state.tires.length>0;
  $('#save-status').textContent=state.savedAt?'最近保存 '+new Date(state.savedAt).toLocaleString('zh-CN',{hour12:false}):'尚无保存记录';
 }
 function photosHTML(ps,kind='view'){return ps.map(p=>`<div class="photo-item"><img src="${p.data}" alt="${esc(p.name)}" data-action="photo" data-id="${p.id}" data-kind="${kind}"><div class="hint" title="${esc(p.name)}">${esc(p.name)}</div>${kind==='tireEdit'||kind==='recordEdit'?`<button type="button" class="small danger" data-action="remove-photo" data-id="${p.id}" data-kind="${kind}">移除</button>`:''}</div>`).join('')}
@@ -121,8 +383,8 @@ function showDetail(tid){
 }
 function refreshPreview(kind){$('#'+(kind==='tireEdit'?'tire':'record')+'-photo-preview').innerHTML=photosHTML(kind==='tireEdit'?tirePhotos:recordPhotos,kind)}
 function formFill(f,obj){for(const [k,v]of Object.entries(obj)){if(f.elements.namedItem(k))f.elements.namedItem(k).value=v??''}}
-function openTire(tid=null){if(!ready)return toast('本地数据库尚未准备好。');editingTire=tid;const f=$('#tire-form');f.reset();$('#tire-error').classList.add('hidden');tirePhotos=[];
- if(tid){let t=getTire(tid);if(!t)return;formFill(f,t);tirePhotos=clone(t.photos);$('#tire-title').textContent='编辑轮胎 · '+t.code}else{f.elements.startDate.value=localDate();$('#tire-title').textContent='新建轮胎'}refreshPreview('tireEdit');openDialog('tire-dialog')}
+function openTire(tid=null, position=''){if(!ready)return toast('本地数据库尚未准备好。');editingTire=tid;const f=$('#tire-form');f.reset();$('#tire-error').classList.add('hidden');tirePhotos=[];
+ if(tid){let t=getTire(tid);if(!t)return;formFill(f,t);tirePhotos=clone(t.photos);$('#tire-title').textContent='编辑轮胎 · '+t.code}else{f.elements.startDate.value=localDate();f.elements.position.value=position;$('#tire-title').textContent='新建轮胎'}refreshPreview('tireEdit');openDialog('tire-dialog')}
 function openRecord(rid=null){const t=getTire(activeTire);if(!t)return;editingRecord=rid;const f=$('#record-form');f.reset();$('#record-error').classList.add('hidden');recordPhotos=[];$('#record-retired').classList.toggle('hidden',t.status!=='已退役');
  if(rid){const r=t.records.find(x=>x.id===rid);if(!r)return;formFill(f,r);recordPhotos=clone(r.photos);$('#record-title').textContent='编辑记录 · '+t.code}else{f.elements.time.value=localTime();f.elements.position.value=t.position;$('#record-title').textContent='添加记录 · '+t.code}refreshPreview('recordEdit');openDialog('record-dialog')}
 async function commit(next){if(!ready)throw Error('数据库不可用，请用普通浏览器打开并允许本地存储。');if(writing)throw Error('正在保存，请稍候再操作。');writing=true;next.savedAt=now();
@@ -138,7 +400,14 @@ async function addPhotos(input,kind){const files=[...input.files];input.value=''
 $('#tire-photo-input').addEventListener('change',e=>addPhotos(e.target,'tireEdit'));$('#record-photo-input').addEventListener('change',e=>addPhotos(e.target,'recordEdit'));
 function findPhoto(pid,kind){if(kind==='tireEdit')return tirePhotos.find(p=>p.id===pid);if(kind==='recordEdit')return recordPhotos.find(p=>p.id===pid);for(const t of state.tires){const p=t.photos.find(p=>p.id===pid)||t.records.flatMap(r=>r.photos).find(p=>p.id===pid);if(p)return p}}
 document.addEventListener('click',async e=>{const b=e.target.closest('button,[data-action="photo"]');if(!b)return;if(b.dataset.close){if(photoBusy)return toast('照片处理中，请稍候再关闭。');$('#'+b.dataset.close).close();return}const act=b.dataset.action,tid=b.dataset.id;
- try{if(act==='new')openTire();if(act==='detail')showDetail(tid);if(act==='edit-tire')openTire(tid);if(act==='add-record'){activeTire=tid;openRecord()}if(act==='edit-record')openRecord(tid);
+ try{if(act==='new')openTire(null,b.dataset.position||'');
+ if(act==='status-filter'){
+   $('#search').value='';
+   $('#filter').value=b.dataset.status;
+   render();
+   $('#archive-title').focus({preventScroll:true});
+   $('#archive').scrollIntoView({block:'start'});
+ }if(act==='detail')showDetail(tid);if(act==='edit-tire')openTire(tid);if(act==='add-record'){activeTire=tid;openRecord()}if(act==='edit-record')openRecord(tid);
  if(act==='delete-tire'){const t=getTire(tid);if(t.records.length)throw Error('已有历史记录，请使用退役状态保留档案。');if(confirm('删除空档案 '+t.code+' 及其照片？此操作不能撤销，请先备份。')){const next=clone(state);next.tires=next.tires.filter(x=>x.id!==tid);await commit(next);$('#detail-dialog').close();toast('空档案已删除。')}}
  if(act==='delete-record'){if(confirm('删除这一条使用记录及照片？统计会重新计算。删除不会自动恢复轮胎可用状态。')){const next=clone(state),t=next.tires.find(t=>t.id===activeTire);t.records=t.records.filter(r=>r.id!==tid);t.updatedAt=now();await commit(next);showDetail(t.id);toast('记录已删除，统计已更新。')}}
  if(act==='remove-photo'){if(b.dataset.kind==='tireEdit')tirePhotos=tirePhotos.filter(p=>p.id!==tid);else recordPhotos=recordPhotos.filter(p=>p.id!==tid);refreshPreview(b.dataset.kind)}
@@ -168,18 +437,140 @@ function validateBackup(raw){
 $('#import-btn').onclick=()=>{if(!ready)return toast('数据库未就绪。');$('#import-file').click()};
 $('#import-file').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>100*1024*1024)throw Error('备份超过 100 MB，请先分批整理照片。');const next=validateBackup(JSON.parse(await file.text()));if(!confirm(`将恢复 ${next.tires.length} 条轮胎档案，并完整替换当前 ${state.tires.length} 条档案。照片和历史也会被替换。\n请确认已备份当前数据。继续？`))return;await commit(next);if($('#detail-dialog').open)$('#detail-dialog').close();toast('备份恢复成功，照片与历史已载入。')}catch(e){toast('恢复失败，原数据未改动。'+(e.message||e))}});
 function demoPhoto(){const c=document.createElement('canvas');c.width=800;c.height=500;const x=c.getContext('2d');x.fillStyle='#edf4ef';x.fillRect(0,0,800,500);x.fillStyle='#132e32';x.font='bold 35px sans-serif';x.fillText('DEMO / TIRE INSPECTION',65,70);x.strokeStyle='#2e4d4a';x.lineWidth=35;x.beginPath();x.ellipse(260,280,105,145,-.15,0,Math.PI*2);x.stroke();x.fillStyle='#136457';x.font='24px sans-serif';x.fillText('GS-DEMO-001',440,240);x.font='20px sans-serif';x.fillText('Illustration only',440,285);x.fillText('Not an actual tire photo',440,320);return {id:id(),name:'演示插图_非真实轮胎照片.jpg',data:c.toDataURL('image/jpeg',.85),createdAt:now()}}
-$('#demo-btn').onclick=async()=>{if(state.tires.length)return toast('演示数据仅能载入空台账。');try{let rec=(type,day,damage,laps)=>({id:id(),type,time:localDate(new Date(Date.now()-day*864e5))+'T10:00',position:'左前',inspector:'演示人员',damage,conditions:'虚构教学示例；参数不是设定建议',notes:'用于展示多次历史记录、未测字段和照片绑定。',laps,km:null,minutes:20,cycles:1,coldPressure:null,hotPressure:null,tempInner:null,tempMiddle:null,tempOuter:null,photos:[],createdAt:now(),updatedAt:now()});let t={id:id(),code:'GS-DEMO-001',batch:'演示批次 A',model:'演示品牌 / 型号',spec:'请替换为真实规格',startDate:localDate(new Date(Date.now()-7*864e5)),status:'待检查',storage:'演示轮胎架 A1',position:'左前',notes:'虚构数据，可删除后录入真实档案。',photos:[demoPhoto()],records:[rec(TYPES[0],3,DAMAGES[1],8),rec(TYPES[1],1,DAMAGES[2],6)],createdAt:now(),updatedAt:now()};let t2={...clone(t),id:id(),code:'GS-DEMO-002',status:'已退役',notes:'演示退役：模拟发现无法修复的损伤，不可继续使用。',position:'',photos:[],records:[],createdAt:now(),updatedAt:now()};await commit({schemaVersion:1,tires:[t,t2],savedAt:null});toast('已载入 2 条虚构演示档案，不代表真实使用建议。')}catch(e){toast(e.message)}};
+const wheelLabels = ['FL', 'FR', 'RL', 'RR'];
+const demoCode = /^GS-DEMO-/;
+
+function recentFirst(a, b) {
+  return b.updatedAt.localeCompare(a.updatedAt);
+}
+
+function renderTrackside() {
+  const byPosition = new Map();
+  const pending = [];
+  let containsDemo = false;
+  for (const tire of state.tires) {
+    containsDemo ||= demoCode.test(tire.code);
+    if (tire.status === STATUSES[0]) pending.push(tire);
+    if (!byPosition.has(tire.position)) byPosition.set(tire.position, []);
+    byPosition.get(tire.position).push(tire);
+  }
+  $('#demo-indicator').classList.toggle('hidden', !containsDemo);
+
+  for (const [index, label] of wheelLabels.entries()) {
+    const position = POSITIONS[index + 1];
+    const assigned = byPosition.get(position) ?? [];
+    const slot = $('#slot-' + index);
+    const tire = assigned[0];
+    const conflict = assigned.length > 1;
+    slot.classList.toggle('alert', conflict || Boolean(tire && tire.status !== STATUSES[1]));
+    const heading = '<div class="slot-heading"><h3><span>' + label + '</span>' + position + '</h3>'
+      + (tire && !conflict ? statusBadge(tire.status) : '') + '</div>';
+
+    if (conflict) {
+      slot.innerHTML = heading + '<details class="slot-conflict"><summary class="slot-warning">轮位冲突 · '
+        + assigned.length + ' 条</summary><div class="slot-conflict-list">'
+        + assigned.sort(recentFirst).map(item => '<button data-action="detail" data-id="' + item.id + '">'
+          + esc(item.code) + '</button>').join('') + '</div></details>';
+    } else if (tire) {
+      slot.innerHTML = heading + '<strong class="slot-tire">' + esc(tire.code) + '</strong>'
+        + '<div class="slot-actions"><button data-action="detail" data-id="' + tire.id + '">详情</button>'
+        + (tire.status === STATUSES[2]
+          ? '<span class="slot-warning">请核对轮位</span>'
+          : '<button class="quick" data-action="add-record" data-id="' + tire.id + '">＋ 记录</button>')
+        + '</div>';
+    } else {
+      slot.innerHTML = heading + '<span class="slot-empty">暂无轮胎</span>'
+        + '<div class="slot-actions"><button data-action="new" data-position="' + position + '">＋ 登记</button></div>';
+    }
+  }
+
+  pending.sort(recentFirst);
+  $('#check-list').innerHTML = pending.length
+    ? pending.slice(0, 2).map(tire => '<li><button data-action="detail" data-id="' + tire.id + '"><strong>'
+      + esc(tire.code) + '</strong><span>' + esc(tire.position || '未登记轮位') + ' · 查看档案 →</span></button></li>').join('')
+    : '<li>暂无待检查轮胎</li>';
+  $('#all-checks').classList.toggle('hidden', pending.length <= 2);
+}
+
+function applyTheme(theme) {
+  const light = theme === 'light';
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  $('#theme-btn').textContent = light ? '切换深色' : '切换浅色';
+  $('#theme-btn').setAttribute('aria-pressed', String(light));
+}
+
+let initialTheme = 'dark';
+try {
+  initialTheme = localStorage.getItem('gspeed-trackside-theme') || initialTheme;
+} catch {
+  // The theme still works for the current session when storage is unavailable.
+}
+applyTheme(initialTheme);
+
+$('#theme-btn').onclick = () => {
+  const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(theme);
+  try {
+    localStorage.setItem('gspeed-trackside-theme', theme);
+  } catch {
+    // Display the selected theme even if the browser does not let it persist.
+  }
+};
+
+$('#demo-btn').onclick = async () => {
+  if (state.tires.length) return toast('演示数据仅能载入空台账。');
+  const current = now();
+  const daysAgo = days => {
+    const date = new Date();
+    date.setDate(date.getDate() - days);
+    return localDate(date);
+  };
+  const tires = ['左前', '右前', '左后', '右后', ''].map((position, index) => ({
+    id: id(),
+    code: 'GS-DEMO-00' + (index + 1),
+    batch: index === 4 ? '演示批次 B' : '演示批次 A',
+    model: '演示轮胎',
+    spec: '规格待实物录入',
+    startDate: daysAgo(7),
+    status: index === 0 ? STATUSES[0] : index === 4 ? STATUSES[2] : STATUSES[1],
+    storage: index === 4 ? '演示轮胎架 B1' : '',
+    position,
+    notes: index === 4 ? '演示退役：使用记录保留，实物单独存放。' : '',
+    photos: [],
+    records: [],
+    createdAt: current,
+    updatedAt: current
+  }));
+  const history = (type, day, damage, laps, notes, photos) => ({
+    id: id(), type, time: daysAgo(day) + 'T10:00', position: POSITIONS[1],
+    inspector: '演示记录员', damage, conditions: '虚构测试日',
+    laps, km: null, minutes: null, cycles: null, coldPressure: null, hotPressure: null,
+    tempInner: null, tempMiddle: null, tempOuter: null, notes, photos,
+    createdAt: current, updatedAt: current
+  });
+  try {
+    tires[0].records = [
+      history(TYPES[0], 3, DAMAGES[1], 8, '一条耐久使用记录。', []),
+      history(TYPES[4], 1, DAMAGES[2], null, '发现胎面异常，留图待复核。', [demoPhoto()])
+    ];
+    await commit({schemaVersion: 1, tires, savedAt: null});
+    toast('已载入 5 条虚构轮胎档案。');
+  } catch (error) {
+    toast(error.message);
+  }
+};
+
 async function init(){
- try{db=await new Promise((resolve,reject)=>{const req=indexedDB.open('gspeed-tire-logbook-v1',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('data'))req.result.createObjectStore('data')};req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('数据库被其他页面占用，请关闭其他台账页面再重试。'));req.onsuccess=()=>resolve(req.result)});
+ try{db=await new Promise((resolve,reject)=>{const req=indexedDB.open('gspeed-trackside-preview-v1',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('data'))req.result.createObjectStore('data')};req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('数据库被其他页面占用，请关闭其他台账页面再重试。'));req.onsuccess=()=>resolve(req.result)});
  db.onversionchange=()=>{db.close();ready=false;$('#storage-text').textContent='数据库版本已变化，请刷新页面。'};
  const saved=await new Promise((resolve,reject)=>{const tx=db.transaction('data','readonly'),req=tx.objectStore('data').get('state');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
- if(saved){state=validateBackup({app:'gspeed-tire-logbook',...saved});state.savedAt=saved.savedAt}ready=true;$('#storage-text').textContent='本地保存已就绪 · 无需账号 · 不上传数据。重要记录请定期备份（含照片）。';render();
+ if(saved){state=validateBackup({app:'gspeed-tire-logbook',...saved});state.savedAt=saved.savedAt}ready=true;$('#storage-text').textContent='预览台账保存在当前浏览器 · 如需迁移，请导出 JSON 备份。';render();
  }catch(e){ready=false;$('#storage-note').classList.add('bad');$('#storage-text').textContent='无法读取本地数据库：'+(e.message||e)+'。请用普通浏览器打开，或联系维护人员；请勿清理原有浏览器数据。';render()}
 }
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('cancel',e=>{if(photoBusy)e.preventDefault()});
 // A single editing page prevents silent last-write-wins loss between tabs.
 let lockHeld=false;
-async function start(){if(navigator.locks){navigator.locks.request('gspeed-tire-logbook-edit',{ifAvailable:true},async lock=>{if(!lock){$('#storage-note').classList.add('bad');$('#storage-text').textContent='另一个台账页面正在使用此数据库。请关闭其他页面后刷新，避免覆盖记录。';render();return}lockHeld=true;await init();await new Promise(resolve=>window.addEventListener('pagehide',resolve,{once:true}))}).catch(e=>{$('#storage-text').textContent='无法获得台账编辑锁：'+e.message})}else{await init();if(ready)$('#storage-text').textContent+=' 请只打开一个台账页面。'}}
+async function start(){if(navigator.locks){navigator.locks.request('gspeed-trackside-preview-edit',{ifAvailable:true},async lock=>{if(!lock){$('#storage-note').classList.add('bad');$('#storage-text').textContent='另一个台账页面正在使用此数据库。请关闭其他页面后刷新，避免覆盖记录。';render();return}lockHeld=true;await init();await new Promise(resolve=>window.addEventListener('pagehide',resolve,{once:true}))}).catch(e=>{$('#storage-text').textContent='无法获得台账编辑锁：'+e.message})}else{await init();if(ready)$('#storage-text').textContent+=' 请只打开一个台账页面。'}}
 render();start();
 </script>
 </body>
